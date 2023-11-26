@@ -28,7 +28,8 @@ SECRET_KEY = 'REMOVED'
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "api.stattracking.website"
+    "api.stattracking.website",
+    "localhost"
 ]
 
 

@@ -1,3 +1,5 @@
+import os
+
 import mailtrap as mt
 
 
@@ -26,7 +28,7 @@ def send_generic_email(email_type: str, email: str, subject: str, variables: dic
         html=load_template(email_type, variables)
     )
 
-    client = mt.MailtrapClient(token="REMOVED")
+    client = mt.MailtrapClient(token=os.environ["MAILTRAP_TOKEN"])
     client.send(mail)
 
 

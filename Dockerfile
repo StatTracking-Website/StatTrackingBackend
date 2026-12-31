@@ -14,7 +14,9 @@ RUN set -ex \
 ENV VIRTUAL_ENV /env
 ENV PATH /env/bin:$PATH
 
+# The key is only needed so manage.py can start during the build
 RUN set -ex \
+    && export DJANGO_SECRET_KEY=build-only \
     && python manage.py collectstatic --noinput \
     && python manage.py makemigrations \
     && python manage.py migrate
